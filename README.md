@@ -173,3 +173,14 @@ consulta al profesor. Necesitáis permiso de escritura en GitHub.
 
 Usad un ordenador por pareja y cambiad programación y revisión cada cinco minutos.
 El profesorado integrará las estrategias en una rama distinta de main.
+
+## Herramienta del profesor (rama dashboard)
+
+La clasificación por consola, configuración, historial y scripts se documentan
+en [profesorado/README.md](profesorado/README.md). Para una evaluación desde Git Bash:
+
+```bash
+bash profesorado/dashboard.sh
+```
+
+Main sigue siendo el juego manual y cada SimuladorN conserva su entrada automática.

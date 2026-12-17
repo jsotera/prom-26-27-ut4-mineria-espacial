@@ -2,3 +2,7 @@ target/
 .idea/
 *.iml
 *.class
+
+# Resultados y configuración local del profesor
+datos-dashboard/
+profesorado/dashboard.local.properties
