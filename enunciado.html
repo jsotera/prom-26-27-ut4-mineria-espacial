@@ -40,32 +40,25 @@
       </table></div>
       <p>Necesitáis Git instalado, una cuenta de GitHub y permiso de escritura en el repositorio, que os facilitará el profesorado. GitHub puede pedir que iniciéis sesión al subir cambios. Los comandos se escriben en la terminal, uno por uno. Los siguientes ejemplos son de la <strong>pareja 1</strong>: cada pareja debe cambiar <code>pareja1</code> y <code>Simulador1.java</code> por los suyos.</p>
       <h5>1. Clonar el proyecto y entrar en vuestra rama</h5>
-      <p>Hacedlo una sola vez en el ordenador de la pareja. Clonar descarga el proyecto y su historial. El último comando crea vuestra rama local siguiendo la rama remota que ya ha preparado el profesor:</p>
+      <p>Hacedlo una sola vez en el ordenador de la pareja. Estos comandos descargan el proyecto, entran en su carpeta y seleccionan la rama de la pareja 1:</p>
       <pre><code>git clone https://github.com/jsotera/prom-26-27-ut4-mineria-espacial.git
 cd prom-26-27-ut4-mineria-espacial
-git switch --track origin/pareja1
-git status --short --branch</code></pre>
-      <p>El estado debe indicar <code>pareja1...origin/pareja1</code>. Abrid esa carpeta en IntelliJ con JDK 25. Si ya tenéis el proyecto clonado y la rama local creada, volved a ella con:</p>
-      <pre><code>git switch pareja1</code></pre>
-      <h5>2. Identificar los commits y sincronizar al comenzar</h5>
-      <p>Configurad el autor en este repositorio con vuestros datos reales. Esto identifica quién firma los commits; la sesión de GitHub se gestiona aparte:</p>
-      <pre><code>git config user.name "Nombre Apellido"
-git config user.email "tu-correo@example.com"</code></pre>
-      <p>Al comenzar una sesión y con el trabajo anterior guardado, comprobad vuestra rama y descargad posibles cambios de esa misma rama:</p>
-      <pre><code>git status --short --branch
-git pull --ff-only origin pareja1</code></pre>
-      <p>Los cambios de las otras parejas permanecen en sus ramas. Si Git avisa de ramas divergentes, conflictos o un push rechazado, pedid ayuda al profesor antes de continuar.</p>
-      <h5>3. Probar, guardar un commit y hacer push</h5>
-      <p>Probad vuestra clase y comprobad que el proyecto compila. Un commit guarda una versión en vuestro ordenador; push la sube a vuestra rama de GitHub. Revisad primero el estado y los cambios, y añadid <strong>solo vuestro simulador</strong>:</p>
-      <pre><code>git status --short --branch
-git diff -- src/main/java/edu/masanz/da/ut4/mineria/simulacion/Simulador1.java
-git add src/main/java/edu/masanz/da/ut4/mineria/simulacion/Simulador1.java
-git diff --staged
-git commit -m "Pareja 1: mejorar la seleccion de acciones"
-git push origin pareja1
-git status --short --branch</code></pre>
-      <p>En los siguientes avances repetid la prueba, la revisión, el commit y el push, con un mensaje que describa el cambio. Si no habéis cambiado nada desde el último commit, no hay una versión nueva que guardar.</p>
-      <p>Dejad <code>main</code> como base de referencia. El profesorado reunirá las estrategias en una rama de integración distinta. No subáis cambios de otras parejas ni de las clases comunes. Podéis variar <code>Conf</code> localmente para hacer pruebas, pero el commit de entrega debe contener únicamente vuestro <code>SimuladorN.java</code>.</p>
+git switch --track origin/pareja1</code></pre>
+      <p>Abrid esa carpeta en IntelliJ con JDK 25. La rama queda vinculada a <code>origin/pareja1</code>, por lo que después podréis subir cambios escribiendo solo <code>git push</code>.</p>
+      <h5>2. Primer commit: presentar a la pareja</h5>
+      <p>Abrid vuestra clase, por ejemplo <code>Simulador1.java</code>, y añadid dentro de la clase un comentario con vuestros nombres:</p>
+      <pre><code>// somos Javi y Aitor</code></pre>
+      <p>Guardad el archivo y ejecutad estos comandos desde la carpeta del proyecto. El primero prepara los cambios, el segundo guarda una versión local y el tercero la sube a vuestra rama de GitHub:</p>
+      <pre><code>git add .
+git commit -m "Presentacion de la pareja 1"
+git push origin pareja1</code></pre>
+      <h5>3. Siguientes avances</h5>
+      <p>Después de programar, guardar y probar una mejora, repetid este proceso. Cambiad el mensaje para describir lo que habéis hecho:</p>
+      <pre><code>git add .
+git commit -m "Mejoramos la seleccion de acciones"
+git push</code></pre>
+      <p><code>git add .</code> incluye todos los cambios de la carpeta. Por eso, <strong>modificad únicamente vuestro SimuladorN.java</strong>: los nombres de la pareja, la decisión, sus auxiliares y las pruebas de vuestro método main. Conservad las otras clases y <code>Conf</code> tal como se entregan. Cada pareja trabaja en su rama; el profesorado reunirá las estrategias en una rama de integración distinta de <code>main</code>.</p>
+      <p>Si Git pide configurar el autor, iniciar sesión o muestra un error al subir, pedid ayuda al profesor. Si no habéis cambiado nada desde el último commit, no hay una versión nueva que guardar.</p>
     </div>
 
     <div class="mb-4">
@@ -166,11 +159,10 @@ GeneradorEspacio.cargarGrande();     // Uno de los 20 grandes, al azar.
 GeneradorEspacio.cargarGigante();    // Uno de los 20 gigantes, al azar.
 GeneradorEspacio.cargarAleatorio();  // Uno de los 100 universos, al azar.</code></pre>
       <p>El espacio devuelve el ID concreto elegido mediante <code>getIdUniverso()</code>. La elección aleatoria se hace entre los mapas guardados, con la misma probabilidad para cada candidato, y puede repetir un universo. Después puedes cargar ese ID para recuperar su mismo mapa y recursos iniciales.</p>
-      <p>En <code>Conf.UNIVERSO_PREDETERMINADO</code> puedes escribir un ID concreto o los selectores <code>"dimi-random"</code>, <code>"peque-random"</code>, <code>"medio-random"</code>, <code>"grande-random"</code>, <code>"gigante-random"</code> o <code>"random"</code>. Por ejemplo, esta configuración elige un diminuto al azar y permite cargar 30 unidades:</p>
-      <pre><code>public static final String UNIVERSO_PREDETERMINADO = "dimi-random";
-public static final int CAPACIDAD_BODEGA = 30;</code></pre>
+      <p>El valor de <code>Conf.UNIVERSO_PREDETERMINADO</code> fija el universo inicial común. Para vuestras pruebas, podéis pasar al método <code>resolver</code> de vuestro simulador un ID concreto o los selectores <code>"dimi-random"</code>, <code>"peque-random"</code>, <code>"medio-random"</code>, <code>"grande-random"</code>, <code>"gigante-random"</code> o <code>"random"</code>. Por ejemplo, esta llamada desde vuestro simulador elige un diminuto al azar y permite cargar 30 unidades:</p>
+      <pre><code>new Simulador1("Pareja 1", 30).resolver("dimi-random", 40);</code></pre>
       <p><code>GeneradorEspacio.generar(String)</code> admite tanto un ID concreto como esos selectores. <code>SimuladorN.resolver</code> utiliza ese método: <code>simulador.resolver("dimi-random", 40)</code> inicia una partida en un diminuto elegido al azar. El motor muestra el ID concreto al comenzar. Se elige una sola vez por partida, antes de la primera ronda; no se cambia de mapa entre decisiones. La elección del mapa y el sorteo de cada extracción son independientes.</p>
-      <p>La bodega admite una capacidad configurable mediante <code>Conf.CAPACIDAD_BODEGA</code>, por ejemplo 20, 30 o 50. El valor predeterminado es 20. Tu lógica debe consultar su capacidad y espacio disponible, sin dar por hecho que siempre caben 20 unidades. Los costes de las acciones se mantienen.</p>
+      <p>La capacidad inicial común es <code>Conf.CAPACIDAD_BODEGA</code>. Para comparar capacidades, pasad al constructor de vuestro simulador valores como 20, 30 o 50. El valor predeterminado es 20. Tu lógica debe consultar su capacidad y espacio disponible, sin dar por hecho que siempre caben 20 unidades. Los costes de las acciones se mantienen.</p>
       <p>Los CSV se incluyen en <code>src/main/resources/universos</code>. La carga de archivos ya está implementada; tu trabajo sigue siendo elegir una acción cada vez.</p>
     </div>
 
@@ -235,7 +227,7 @@ public static final int CAPACIDAD_BODEGA = 30;</code></pre>
     <div class="mb-4">
       <h4 class="text-primary mb-3"><i class="fas fa-flask"></i> 5. Prueba, compara y mejora</h4>
       <p>Empieza por una lógica que puedas explicar. Para probar vuestra estrategia automática, ejecutad el método <code>main</code> de vuestra clase <code>SimuladorN</code> con el triángulo verde de IntelliJ: por ejemplo, <code>Simulador1.main</code> para la pareja 1. Para jugar por teclado, ejecutad <code>app.Main.main</code>. El 0 provisional hace que el modo automático termine de inmediato hasta que implementes otra elección.</p>
-      <p>Prueba universos de varios tamaños y compara límites de rondas y capacidades cambiando <code>Conf.UNIVERSO_PREDETERMINADO</code>, <code>Conf.TURNOS</code> y <code>Conf.CAPACIDAD_BODEGA</code>. También puedes invocar directamente:</p>
+      <p>Prueba universos de varios tamaños, límites de rondas y capacidades desde el método <code>main</code> de vuestro simulador: cambia los parámetros al construirlo y al llamar a <code>resolver</code>, sin modificar <code>Conf</code>. Por ejemplo, para la pareja 1:</p>
       <pre><code>Simulador1 simulador = new Simulador1("EquipoAzul", 30);
 Nave resultado = simulador.resolver("dimi-8450", 40);</code></pre>
       <p>Analiza <code>resultado.getEntregado()</code>, <code>resultado.getBodega().getCarga()</code>, <code>resultado.getBateria().getEnergia()</code> y <code>resultado.estaEnBase()</code>. <code>simulador.getRondasUtilizadas()</code> conserva el número de rondas empleadas.</p>

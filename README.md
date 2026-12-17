@@ -33,9 +33,9 @@ public static final int TURNOS = 40;
 
 Main inicia el juego manual. Para ejecutar la estrategia automática se inicia
 el método main del simulador de la pareja: Simulador1.main, Simulador2.main, etc.
-Todos utilizan los mismos valores de Conf. Para comparar partidas, cambia el
-universo, la capacidad (20, 30, 50, etc.) y el límite de rondas localmente y vuelve
-a ejecutar tu simulador. Los cambios de Conf no se incluyen en la entrega.
+Todos utilizan inicialmente los valores de Conf. Para comparar partidas sin
+modificar archivos comunes, cambia en el main de vuestro simulador los parámetros
+del constructor y de resolver: universo, capacidad (20, 30, 50, etc.) y rondas.
 La capacidad debe ser positiva. El límite global admite cero rondas y rechaza
 valores negativos. Los costes de salto y extracción son 5 y la batería admite 100.
 
@@ -118,7 +118,7 @@ System.out.println(GeneradorEspacio.listarUniversos());
 
 `generar(String)` también acepta los selectores `dimi-random`, `peque-random`,
 `medio-random`, `grande-random`, `gigante-random` y `random`. Se pueden escribir
-en `Conf.UNIVERSO_PREDETERMINADO` o pasar a `SimuladorN.resolver`.
+como parámetros de `SimuladorN.resolver` desde vuestro propio simulador.
 Se elige una sola vez por partida y se muestra el ID concreto al comenzar.
 `cargar(String)` exige un ID concreto. La lectura de archivos se entrega resuelta.
 
@@ -126,51 +126,50 @@ El diagrama está disponible en `diagrama-clases.puml`, `.svg` y `.png`.
 La puntuación de mineral describe el resultado del juego; no es por sí sola
 una calificación.
 
-## Git: rama y archivo de cada pareja
+## Git: primer commit y siguientes avances
 
 Repositorio: https://github.com/jsotera/prom-26-27-ut4-mineria-espacial
 
 Cada pareja usa parejaN y modifica únicamente
 src/main/java/edu/masanz/da/ut4/mineria/simulacion/SimuladorN.java.
-Las diez ramas y las diez clases parten de la misma base. El enunciado incluye
-la tabla completa y los comandos explicados. Ejemplo para la pareja 1:
+Sustituye pareja1 y Simulador1.java por el número asignado a tu pareja.
+
+Una sola vez en el ordenador de la pareja:
 
 ```sh
 git clone https://github.com/jsotera/prom-26-27-ut4-mineria-espacial.git
 cd prom-26-27-ut4-mineria-espacial
 git switch --track origin/pareja1
-git status --short --branch
 ```
 
-Configura el autor una vez en este repositorio con tus datos reales:
+Abre el proyecto en IntelliJ. Añade dentro de vuestra clase un comentario con
+vuestros nombres, por ejemplo:
 
-```sh
-git config user.name "Nombre Apellido"
-git config user.email "tu-correo@example.com"
+```java
+// somos Javi y Aitor
 ```
 
-Antes de comenzar una nueva sesión, con el trabajo anterior guardado:
+Guarda el archivo y realiza el primer commit y push desde la carpeta del proyecto:
 
 ```sh
-git pull --ff-only origin pareja1
-```
-
-Después de probar un avance:
-
-```sh
-git status --short --branch
-git diff -- src/main/java/edu/masanz/da/ut4/mineria/simulacion/Simulador1.java
-git add src/main/java/edu/masanz/da/ut4/mineria/simulacion/Simulador1.java
-git diff --staged
-git commit -m "Pareja 1: mejorar la seleccion de acciones"
+git add .
+git commit -m "Presentacion de la pareja 1"
 git push origin pareja1
 ```
 
-Para volver a una rama local ya creada: `git switch pareja1`.
-Cada pareja sustituye pareja1 y Simulador1.java por su número. No se modifican
-los otros simuladores ni se suben cambios de Main, Conf o los modelos.
-Necesitáis permiso de escritura en GitHub. Si Git avisa de conflictos,
-divergencia o rechaza un push, consultad al profesor.
+Para los siguientes avances, después de guardar y probar:
+
+```sh
+git add .
+git commit -m "Mejoramos la seleccion de acciones"
+git push
+```
+
+La rama ya está vinculada a origin/pareja1, por eso después basta con git push.
+Git add . incluye todos los cambios de la carpeta: modifica solo vuestro
+SimuladorN.java y conserva Conf, Main, los modelos y los demás simuladores.
+Si Git pide configurar el autor, iniciar sesión o muestra un error al subir,
+consulta al profesor. Necesitáis permiso de escritura en GitHub.
 
 Usad un ordenador por pareja y cambiad programación y revisión cada cinco minutos.
 El profesorado integrará las estrategias en una rama distinta de main.
