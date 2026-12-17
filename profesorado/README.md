@@ -27,16 +27,21 @@ archivo común y después las claves de la copia local.
 
 ```properties
 manga=ut4-01
-repeticiones=5
+repeticiones=3
 timeout.segundos=10
 memoria.mb=128
 intervalo.segundos=300
 colores=true
 escenario.1=dimi-8450;20;30
 escenario.2=peque-1449;30;50
-escenario.3=grande-5040;20;100
+escenario.3=medio-6230;20;75
+escenario.4=grande-5040;20;100
+escenario.5=gigante-9296;30;100
 pareja.1=Javi y Aitor
 ```
+
+La batería predeterminada utiliza cinco universos, uno de cada tamaño, con tres
+partidas por universo: 15 partidas por pareja.
 
 Cada escenario contiene ID concreto;capacidad de carga;rondas. Todas las parejas
 juegan los mismos escenarios y repeticiones. No se admiten selectores random en

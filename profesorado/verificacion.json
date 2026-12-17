@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-17T22:19:19.433716+00:00",
+  "checked_at_utc": "2026-12-17T22:29:49.773498+00:00",
   "branch": "dashboard",
   "jdk_release": 25,
   "runtime_dependencies": [
@@ -16,10 +16,10 @@
   "compile_failure_fixture_passed": true,
   "bash_syntax_checked": 3,
   "periodic_script_rejects_non_competicion_branch": true,
-  "complete_dashboard_runs": 2,
+  "complete_dashboard_runs": 3,
   "games_per_team_per_run": 15,
   "teams_per_run": 10,
-  "persisted_history_rows": 20,
+  "persisted_history_rows": 30,
   "second_run_detected_unchanged_sources": true,
   "verified_cases": [
     "positive extraction score",
@@ -41,7 +41,7 @@
   ],
   "teacher_sources_sha256": {
     "AlmacenResultados.java": "8a4ceda9a05bdce7bc970724e9d7aa9a12cd2212bb25914df1ae9c73830b3b73",
-    "ConfiguracionDashboard.java": "c91cf88345821ca28df36a8ca7c880f93665638feaa47e903ee03c3536066c82",
+    "ConfiguracionDashboard.java": "10e6e5c11fa1326db5b0c65f8f6f20bce367ef3dc4dfdd1b96e294c1cc89d725",
     "DashboardMain.java": "911c3e4fb87dc2d58f2cc5a9267e1c34c699c39861154c89b58aaf0e5c851abf",
     "EjecutorPareja.java": "7bbf9f77418c172207e7c2cf70ce69040fb43c45f26671cc7a0c204e4cbda9bd",
     "Evaluador.java": "bfc76a96edf5e17effefbed90b90e70fc7d68a04b1c9163711ab90362856b0f2",
@@ -51,5 +51,20 @@
   "periodic_cycle_in_isolated_repository_passed": true,
   "group_merge_of_two_independent_advances_passed": true,
   "local_interval_override_checked": 7,
-  "real_remote_not_used_by_integration_tests": true
+  "real_remote_not_used_by_integration_tests": true,
+  "default_profile": {
+    "universes": [
+      "dimi-8450",
+      "peque-1449",
+      "medio-6230",
+      "grande-5040",
+      "gigante-9296"
+    ],
+    "one_universe_per_size": true,
+    "repetitions": 3,
+    "games_per_team": 15,
+    "teams_evaluated_successfully": 10,
+    "previous_manga_preserved": true,
+    "new_manga_key": "77b9cf689dfd"
+  }
 }

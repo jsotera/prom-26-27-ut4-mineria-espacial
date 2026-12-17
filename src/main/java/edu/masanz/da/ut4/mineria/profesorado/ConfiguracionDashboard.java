@@ -19,7 +19,7 @@ public record ConfiguracionDashboard(Path raiz, String manga, String clave, int 
         leer(p, raiz.resolve("profesorado/dashboard.local.properties"), false);
         String manga = p.getProperty("manga", "ut4-01").trim();
         if (!manga.matches("[A-Za-z0-9_-]{1,60}")) throw new IllegalArgumentException("manga debe usar letras, números, guiones o guiones bajos.");
-        int rep = numero(p, "repeticiones", 5, 1, 1000);
+        int rep = numero(p, "repeticiones", 3, 1, 1000);
         int timeout = numero(p, "timeout.segundos", 10, 1, 3600);
         int memoria = numero(p, "memoria.mb", 128, 32, 4096);
         int intervalo = numero(p, "intervalo.segundos", 300, 1, 86400);
