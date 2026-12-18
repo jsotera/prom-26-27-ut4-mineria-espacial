@@ -90,17 +90,9 @@ public class Simulador6 {
 
         GUI.mostrarConexiones();
         GUI.mostrarMenu();
-        //opcion = generador.nextInt(0,7);
 
         if (nave.estaEnBase()) {
-//            nave.saltar(opcion = generador.nextInt(1, 5));
-//              if (asteroideActual.getConexion(1) != null && asteroideActual.getConexion(2) != null && asteroideActual.getConexion(3) != null && asteroideActual.getConexion(4) != null) {
-//                 nave.saltar(opcion = generador.nextInt(1, 5));
-//              } else if (asteroideActual.getConexion(1) != null && asteroideActual.getConexion(2) != null && asteroideActual.getConexion(3) != null) {
-//                  nave.saltar(4);
-//              }
-
-            opcion = generador.nextInt(1, 5);
+            opcion = viajar();
             
         } else {
             opcion = generador.nextInt(5,8);
@@ -108,6 +100,16 @@ public class Simulador6 {
 
         
         return opcion;
+    }
+
+    private int viajar(){
+        Random generador = new Random();
+        int opcion = generador.nextInt(1, 5);
+//        if (!nave.saltar(opcion)) {
+//            return viajar();
+//        } else {
+            return opcion;
+//        }
     }
 
 }
