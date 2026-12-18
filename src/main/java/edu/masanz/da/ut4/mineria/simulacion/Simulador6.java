@@ -97,7 +97,7 @@ public class Simulador6 {
         } else {
           opcion = generador.nextInt(5,7);
         }
-
+             
         return opcion;
     }
 
