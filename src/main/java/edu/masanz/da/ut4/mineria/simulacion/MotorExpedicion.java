@@ -6,7 +6,7 @@ import edu.masanz.da.ut4.mineria.modelo.Nave;
 import edu.masanz.da.ut4.mineria.util.Conf;
 
 /** Motor suministrado: valida y ejecuta una acción por ronda. */
-public class MotorExpedicion {
+public class    MotorExpedicion {
     private Nave nave;
     private int limite;
     private int rondas;
