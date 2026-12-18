@@ -1,11 +1,11 @@
 {
-  "checked_at_utc": "2026-12-17T22:29:49.773498+00:00",
+  "checked_at_utc": "2026-12-18T08:41:26.562881+00:00",
   "branch": "dashboard",
   "jdk_release": 25,
   "runtime_dependencies": [
     "JDK 25",
     "Git",
-    "Bash (Git Bash en Windows)"
+    "Windows CMD o PowerShell (BAT); Bash opcional para SH"
   ],
   "production_java_sources": 27,
   "teacher_java_sources": 7,
@@ -16,10 +16,10 @@
   "compile_failure_fixture_passed": true,
   "bash_syntax_checked": 3,
   "periodic_script_rejects_non_competicion_branch": true,
-  "complete_dashboard_runs": 3,
+  "complete_dashboard_runs": 4,
   "games_per_team_per_run": 15,
   "teams_per_run": 10,
-  "persisted_history_rows": 30,
+  "persisted_history_rows": 40,
   "second_run_detected_unchanged_sources": true,
   "verified_cases": [
     "positive extraction score",
@@ -66,5 +66,17 @@
     "teams_evaluated_successfully": 10,
     "previous_manga_preserved": true,
     "new_manga_key": "77b9cf689dfd"
+  },
+  "native_windows": {
+    "native_periodic_cycle": true,
+    "group_merge_two_pair_updates": true,
+    "all_ten_teams_ok": true,
+    "interval_local_override": 7,
+    "path_with_spaces_and_non_ascii": true,
+    "java_checks": 28,
+    "compile_failure_fixture_passed": true,
+    "one_shot_150_games_passed": true,
+    "requires_bash": false,
+    "rejects_non_competicion_branch": true
   }
 }

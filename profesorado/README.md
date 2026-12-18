@@ -1,15 +1,16 @@
 # Dashboard del profesor
 
 Todo está en el mismo proyecto y en la rama dashboard. No se modifica la base
-de main ni las ramas de las parejas. Requiere JDK 25, Git y Bash (Git Bash en
-Windows). No usa Python, servicios web ni dependencias Java externas.
+de main ni las ramas de las parejas. En Windows requiere JDK 25 y Git. Se ejecuta
+con archivos BAT desde PowerShell o CMD, sin Bash ni Python. También se conservan
+las versiones SH para quien prefiera Bash. No usa servicios web ni dependencias Java externas.
 
 ## Probar ahora, una sola actualización
 
-Abre Git Bash en la raíz del proyecto y ejecuta:
+Abre PowerShell o CMD en la raíz del proyecto y ejecuta:
 
-```bash
-bash profesorado/dashboard.sh
+```powershell
+.\profesorado\dashboard.bat
 ```
 
 También se puede ejecutar DashboardMain desde IntelliJ con la raíz del proyecto
@@ -115,13 +116,14 @@ git merge --no-edit dashboard
 
 Después inicia la actualización periódica:
 
-```bash
-bash profesorado/competicion.sh
+```powershell
+.\profesorado\competicion.bat
 ```
 
 El ciclo hace fetch, merge grupal de origin/pareja1 a origin/pareja10, compilación
 y evaluación. Espera el intervalo configurado (300 segundos por defecto) después
-de terminar cada evaluación y vuelve a empezar. Ctrl+C lo detiene.
+de terminar cada evaluación y vuelve a empezar. Ctrl+C lo detiene; confirma la
+terminación del proceso por lotes si Windows lo pregunta.
 Un conflicto de Git o un error de compilación detiene el ciclo: revisa el problema
 y vuelve a lanzarlo cuando esté corregido. No se hacen push desde estos scripts.
 La rama competicion permanece local. No mantengas a la vez otro script antiguo
@@ -132,12 +134,28 @@ un merge. Si trabajas desde otro clon, descarga antes la rama dashboard del remo
 
 ## Comprobar la herramienta
 
-```bash
-bash profesorado/pruebas.sh
+```powershell
+.\profesorado\pruebas.bat
 ```
 
 Las pruebas crean simuladores averiados en carpetas temporales: no modifican
 los diez simuladores del proyecto. Comprueban excepciones, bucles, cierre prematuro,
 registros acotados, persistencia, empates, CSV, mangas y fallo global de compilación.
-También prueban un ciclo completo con ramas y commits en un repositorio temporal
-local, incluido el merge grupal y el intervalo de actualización, sin acceder a GitHub.
+La versión Bash de las pruebas añade un ciclo completo con ramas y commits en
+un repositorio temporal local, incluido el merge grupal y el intervalo de
+actualización, sin acceder a GitHub.
+
+## Alternativa con Git Bash
+
+Los scripts BAT no llaman a Bash. Si prefieres usar Git Bash o estás en Linux,
+se conservan los mismos puntos de entrada en formato SH:
+
+```bash
+bash profesorado/dashboard.sh
+bash profesorado/competicion.sh
+bash profesorado/pruebas.sh
+```
+
+Ejecuta solo un ciclo periódico sobre cada copia del repositorio. Usa las
+versiones BAT desde una terminal ya abierta para que los errores permanezcan visibles.
+Los archivos BAT se entregan con finales de línea de Windows; los SH, con LF.

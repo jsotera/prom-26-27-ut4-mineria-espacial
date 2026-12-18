@@ -177,10 +177,10 @@ El profesorado integrará las estrategias en una rama distinta de main.
 ## Herramienta del profesor (rama dashboard)
 
 La clasificación por consola, configuración, historial y scripts se documentan
-en [profesorado/README.md](profesorado/README.md). Para una evaluación desde Git Bash:
+en [profesorado/README.md](profesorado/README.md). Para una evaluación desde PowerShell o CMD:
 
-```bash
-bash profesorado/dashboard.sh
+```powershell
+.\profesorado\dashboard.bat
 ```
 
 Main sigue siendo el juego manual y cada SimuladorN conserva su entrada automática.
