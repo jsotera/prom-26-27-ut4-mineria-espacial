@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-18T08:41:26.562881+00:00",
+  "checked_at_utc": "2026-12-18T08:59:28.386085+00:00",
   "branch": "dashboard",
   "jdk_release": 25,
   "runtime_dependencies": [
@@ -12,7 +12,7 @@
   "student_sources_unchanged": 20,
   "universes_unchanged": 100,
   "base_commit": "9b866ff84d56da8210e35305d416a582a9ee407e",
-  "integration_checks": 28,
+  "integration_checks": 34,
   "compile_failure_fixture_passed": true,
   "bash_syntax_checked": 3,
   "periodic_script_rejects_non_competicion_branch": true,
@@ -43,8 +43,8 @@
     "AlmacenResultados.java": "8a4ceda9a05bdce7bc970724e9d7aa9a12cd2212bb25914df1ae9c73830b3b73",
     "ConfiguracionDashboard.java": "10e6e5c11fa1326db5b0c65f8f6f20bce367ef3dc4dfdd1b96e294c1cc89d725",
     "DashboardMain.java": "911c3e4fb87dc2d58f2cc5a9267e1c34c699c39861154c89b58aaf0e5c851abf",
-    "EjecutorPareja.java": "7bbf9f77418c172207e7c2cf70ce69040fb43c45f26671cc7a0c204e4cbda9bd",
-    "Evaluador.java": "bfc76a96edf5e17effefbed90b90e70fc7d68a04b1c9163711ab90362856b0f2",
+    "EjecutorPareja.java": "eb8cc5c63395317860d6668868e474665fb4f04bc4fdc33117fc0fca78786616",
+    "Evaluador.java": "aece2d0488ef7f28d3b921bc4c03050083a5d0cfb3160f76ff4aa3f24361dbef",
     "PanelConsola.java": "60d073733297a15a208479c17326f2c9557dfd0c23a15199c85f8f589c395f6f",
     "ResultadoPareja.java": "3d62a08e37a02bf5e98907b25fa16a0c048e142171dd663b9fb61dfe436a25a5"
   },
@@ -73,10 +73,18 @@
     "all_ten_teams_ok": true,
     "interval_local_override": 7,
     "path_with_spaces_and_non_ascii": true,
-    "java_checks": 28,
+    "java_checks": 34,
     "compile_failure_fixture_passed": true,
     "one_shot_150_games_passed": true,
     "requires_bash": false,
     "rejects_non_competicion_branch": true
+  },
+  "ship_name_source": {
+    "primary": "Nave.getNombre()",
+    "first_non_empty_name_per_batch": true,
+    "preserved_after_late_error_or_timeout": true,
+    "fallback": "last valid name, then optional configured name or Pareja N",
+    "empty_or_null_name_checked": true,
+    "student_sources_modified": 0
   }
 }

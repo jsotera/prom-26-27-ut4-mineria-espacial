@@ -34,6 +34,13 @@ public class EjecutorPareja {
                     Object simulador = constructor.newInstance(p.getProperty("nombre"), capacidad);
                     Object devuelto = resolver.invoke(simulador, id, rondas);
                     if (!(devuelto instanceof Nave nave)) throw new IllegalStateException("resolver no ha devuelto una Nave.");
+                    String nombreNave = nave.getNombre();
+                    if (nombreNave != null) nombreNave = nombreNave.replaceAll("[\\p{Cntrl}]", " ").trim();
+                    if (!resultado.containsKey("nombre") && nombreNave != null && !nombreNave.isEmpty()) {
+                        resultado.setProperty("nombre", nombreNave);
+                        // Permite recuperar la identidad aunque una partida posterior agote el tiempo.
+                        AlmacenResultados.escribir(destino, resultado);
+                    }
                     int utilizadas = (Integer) rondasUsadas.invoke(simulador);
                     if (nave.getEntregado() < 0 || nave.getBodega().getCapacidad() != capacidad
                             || nave.getBodega().getCarga() < 0 || nave.getBodega().getCarga() > capacidad

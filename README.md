@@ -184,3 +184,8 @@ en [profesorado/README.md](profesorado/README.md). Para una evaluación desde Po
 ```
 
 Main sigue siendo el juego manual y cada SimuladorN conserva su entrada automática.
+
+El dashboard obtiene el nombre de la nave devuelta. Para personalizarlo, cada
+pareja cambia `this.nombre = nombre;` por `this.nombre = "Javi y Aitor";` en el
+constructor de su SimuladorN que recibe nombre y capacidad. No se toca la bodega
+ni la lógica proporcionada de resolver. El número de pareja sigue siendo fijo.

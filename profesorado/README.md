@@ -17,8 +17,8 @@ También se puede ejecutar DashboardMain desde IntelliJ con la raíz del proyect
 como directorio de trabajo. El script es el punto de entrada recomendado: compila
 siempre todas las fuentes en una carpeta nueva, sin reutilizar clases antiguas.
 En dashboard las diez estrategias iniciales devuelven 0, por lo que empatan.
-Los comentarios de presentación de las parejas no se interpretan: sus nombres
-se configuran explícitamente en el archivo del profesor.
+El nombre se toma de la nave devuelta por cada simulador. Los comentarios de
+presentación no se interpretan automáticamente.
 
 ## Configuración
 
@@ -38,7 +38,6 @@ escenario.2=peque-1449;30;50
 escenario.3=medio-6230;20;75
 escenario.4=grande-5040;20;100
 escenario.5=gigante-9296;30;100
-pareja.1=Javi y Aitor
 ```
 
 La batería predeterminada utiliza cinco universos, uno de cada tamaño, con tres
@@ -60,6 +59,24 @@ crea un historial separado automáticamente. Cambiar nombres, colores o interval
 no reinicia la clasificación. Cambiar un SimuladorN tampoco cambia de manga.
 Los indicadores de posición comparan con la actualización completa anterior de
 esa misma manga; el primer resultado no muestra subida ni bajada.
+
+## Nombre de cada pareja
+
+Cada pareja lo define en su propia clase SimuladorN. En el constructor que recibe
+String nombre e int capacidadBodega, cambia la asignación del atributo:
+
+```java
+this.nombre = "Javi y Aitor";
+```
+
+La nave que construye resolver conserva ese nombre y el dashboard lo obtiene con
+nave.getNombre(). No hace falta configurar los diez nombres en el archivo del profesor.
+El número de pareja sigue identificando su rama y su simulador aunque cambie el nombre.
+
+Se utiliza el primer nombre no vacío devuelto en la batería y se conserva si una
+partida posterior falla o agota el tiempo. Si no se llega a obtener una nave, se
+recupera el nombre del último resultado válido; si tampoco existe, se muestra
+Pareja N. Las claves opcionales pareja.N de la configuración quedan como respaldo.
 
 ## Qué ocurre si algo falla
 
