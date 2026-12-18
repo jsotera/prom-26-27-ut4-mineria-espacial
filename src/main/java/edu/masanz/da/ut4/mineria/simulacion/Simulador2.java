@@ -7,6 +7,8 @@ import edu.masanz.da.ut4.mineria.modelo.Bodega;
 import edu.masanz.da.ut4.mineria.modelo.Nave;
 import edu.masanz.da.ut4.mineria.util.Conf;
 
+// somos Sara e Iñigo
+
 /** Simulación automática: el alumnado desarrolla únicamente la toma de decisiones. */
 public class Simulador2 {
     /** Ejecuta la estrategia de esta pareja con la configuración escrita en Conf. */
