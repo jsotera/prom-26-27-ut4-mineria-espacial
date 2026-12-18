@@ -53,7 +53,7 @@ public class Simulador4 {
      */
     public Nave resolver(String idUniverso, int maxRondas) {
         if (maxRondas < 0) throw new IllegalArgumentException("El límite de rondas no puede ser negativo.");
-        Espacio espacio = GeneradorEspacio.generar(idUniverso);
+        Espacio espacio = GeneradorEspacio.cargarAleatorio();
         GUI.mostrarMensaje(espacio.toString());
         nave = new Nave(nombre, new Bateria(Conf.CAPACIDAD_ENERGIA),
                 new Bodega(capacidadBodega), espacio.getBase());
@@ -111,28 +111,57 @@ public class Simulador4 {
 
         if (nave.estaEnBase()){
             Asteroide base = actual;
-            int max1 = Math.max(mineralDestino1,mineralDestino2);
-            int max2 = Math.max(mineralDestino3,mineralDestino4);
-            int maxMineral = Math.max(max1,max2);
-            int mejorOpcion = 0;
-            for (int i = 1; i <= 4; i++) {
-                Asteroide a;
-                if (actual.getConexion(i) != null){
-                    a = actual.getConexion(i);
-                    if (a.getTotalMineral() == maxMineral){
-                        mejorOpcion = i;
-                    }
-                }
-            }
-            eleccion = mejorOpcion;
+            eleccion = mejorDestino(actual);
         } else {
             if (generador.nextBoolean()){
-                eleccion = 7;
-            } else {
                 eleccion = 5;
+            } else {
+                eleccion = 7;
             }
+
         }
         return eleccion;
+    }
+
+    private int mejorDestino(Asteroide actual){
+        Asteroide destino1;
+        Asteroide destino2;
+        Asteroide destino3;
+        Asteroide destino4;
+        int mineralDestino1 = 0;
+        int mineralDestino2 = 0;
+        int mineralDestino3 = 0;
+        int mineralDestino4 = 0;
+        if (actual.getConexion(1) != null){
+            destino1 = actual.getConexion(1);
+            mineralDestino1 = destino1.getTotalMineral();
+        }
+        if (actual.getConexion(2) != null){
+            destino2 = actual.getConexion(2);
+            mineralDestino2 = destino2.getTotalMineral();
+        }
+        if (actual.getConexion(3) != null){
+            destino3 = actual.getConexion(3);
+            mineralDestino3 = destino3.getTotalMineral();
+        }
+        if (actual.getConexion(4) != null){
+            destino4 = actual.getConexion(4);
+            mineralDestino4 = destino4.getTotalMineral();
+        }
+        int max1 = Math.max(mineralDestino1,mineralDestino2);
+        int max2 = Math.max(mineralDestino3,mineralDestino4);
+        int maxMineral = Math.max(max1,max2);
+        int mejorOpcion = 0;
+        for (int i = 1; i <= 4; i++) {
+            Asteroide a;
+            if (actual.getConexion(i) != null){
+                a = actual.getConexion(i);
+                if (a.getTotalMineral() == maxMineral){
+                    mejorOpcion = i;
+                }
+            }
+        }
+        return mejorOpcion;
     }
 
     private int elegirAccion2() {
@@ -182,11 +211,29 @@ public class Simulador4 {
             }
             eleccion = mejorOpcion;
         } else {
-            if (generador.nextBoolean()){
-                eleccion = 7;
+            if (actual.getCombustible() > nave.getBateria().getEspacioDisponible()){
+                return 6;
+            }
+            int capacidadRestante = nave.getBodega().getEspacioDisponible();
+            if (actual.getTotalMineral() > capacidadRestante){
+                int max1 = Math.max(mineralDestino1,mineralDestino2);
+                int max2 = Math.max(mineralDestino3,mineralDestino4);
+                int maxMineral = Math.max(max1,max2);
+                int mejorOpcion = 0;
+                for (int i = 1; i <= 4; i++) {
+                    Asteroide a;
+                    if (actual.getConexion(i) != null){
+                        a = actual.getConexion(i);
+                        if (a.getTotalMineral() == maxMineral){
+                            mejorOpcion = i;
+                        }
+                    }
+                }
+                eleccion = mejorOpcion;
             } else {
                 eleccion = 5;
             }
+
         }
         return eleccion;
     }
