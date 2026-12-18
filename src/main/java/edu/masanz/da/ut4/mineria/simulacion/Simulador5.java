@@ -52,7 +52,7 @@ public class Simulador5 {
      */
     public Nave resolver(String idUniverso, int maxRondas) {
         if (maxRondas < 0) throw new IllegalArgumentException("El límite de rondas no puede ser negativo.");
-        Espacio espacio = GeneradorEspacio.generar(idUniverso);
+        Espacio espacio = GeneradorEspacio.cargarAleatorio();
         GUI.mostrarMensaje(espacio.toString());
         nave = new Nave(nombre, new Bateria(Conf.CAPACIDAD_ENERGIA),
                 new Bodega(capacidadBodega), espacio.getBase());
@@ -96,7 +96,7 @@ public class Simulador5 {
 
         }else {
 
-            while (nave.getBateria().getEnergia() >= 20 && nave.getBodega().getCapacidad() == Conf.CAPACIDAD_BODEGA && dondeEstamos.getTotalMineral() > 0){
+            while (nave.getBateria().getEnergia() >= 50 && nave.getBodega().getCapacidad() == Conf.CAPACIDAD_BODEGA && dondeEstamos.getTotalMineral() > 0){
                     return 5;
             }
         }
