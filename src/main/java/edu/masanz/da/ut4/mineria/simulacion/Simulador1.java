@@ -7,6 +7,8 @@ import edu.masanz.da.ut4.mineria.modelo.Bodega;
 import edu.masanz.da.ut4.mineria.modelo.Nave;
 import edu.masanz.da.ut4.mineria.util.Conf;
 
+import java.util.Random;
+
 /** Simulación automática: el alumnado desarrolla únicamente la toma de decisiones. */
 public class Simulador1 {
     // Somos Saúl y Daniel.S
@@ -78,6 +80,24 @@ public class Simulador1 {
      */
     private int elegirAccion() {
         // TODO 01: Elegir una acción numérica a partir del estado de la nave y las rondas restantes, consultando los objetos sin modificarlos ni ejecutar acciones; se pueden crear los métodos privados necesarios.
+        Random generador = new Random();
+
+        if (!nave.estaEnBase()) {
+            if (nave.getBateria().getEnergia() >= 30) {
+                if (nave.getActual().getTotalMineral() > 0) {
+                    return (5);
+                } else {
+                    return generador.nextInt(1, 5);
+                }
+            } else {
+                while (!nave.estaEnBase()) {
+                    return 7;
+                }
+            }
+        } else {
+            return generador.nextInt(1, 5);
+        }
+
         return 0;
     }
 
