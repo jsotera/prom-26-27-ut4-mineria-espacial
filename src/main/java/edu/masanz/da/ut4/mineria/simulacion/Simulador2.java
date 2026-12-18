@@ -179,8 +179,7 @@ public class Simulador2 {
         System.out.println("RONDA: " + ronda);
 
         if (ronda == 2) {
-
-
+            selecion = 6;
         }
 
         System.out.println(selecion);
