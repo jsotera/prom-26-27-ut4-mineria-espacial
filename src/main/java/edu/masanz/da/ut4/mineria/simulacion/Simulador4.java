@@ -7,6 +7,8 @@ import edu.masanz.da.ut4.mineria.modelo.Bodega;
 import edu.masanz.da.ut4.mineria.modelo.Nave;
 import edu.masanz.da.ut4.mineria.util.Conf;
 
+//Somos Iker Perales y Fermín Yoldi.
+
 /** Simulación automática: el alumnado desarrolla únicamente la toma de decisiones. */
 public class Simulador4 {
     /** Ejecuta la estrategia de esta pareja con la configuración escrita en Conf. */
