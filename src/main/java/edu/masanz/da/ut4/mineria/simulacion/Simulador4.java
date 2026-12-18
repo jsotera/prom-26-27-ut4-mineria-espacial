@@ -7,6 +7,8 @@ import edu.masanz.da.ut4.mineria.modelo.Bodega;
 import edu.masanz.da.ut4.mineria.modelo.Nave;
 import edu.masanz.da.ut4.mineria.util.Conf;
 
+import java.util.Random;
+
 //Somos Iker P. y Fermín.
 
 /** Simulación automática: el alumnado desarrolla únicamente la toma de decisiones. */
@@ -79,7 +81,20 @@ public class Simulador4 {
      */
     private int elegirAccion() {
         // TODO 01: Elegir una acción numérica a partir del estado de la nave y las rondas restantes, consultando los objetos sin modificarlos ni ejecutar acciones; se pueden crear los métodos privados necesarios.
-        return 0;
+
+        Random generador = new Random();
+        Asteroide dondeEstoy = nave.getActual();
+        int eleccion = 0;
+        if (nave.estaEnBase()){
+            eleccion = generador.nextInt(1,5);
+        } else {
+            if (generador.nextBoolean()){
+                eleccion = 7;
+            } else {
+                eleccion = 5;
+            }
+        }
+        return eleccion;
     }
 
 }
