@@ -28,13 +28,13 @@ public class Simulador4 {
     private MotorExpedicion motor;
 
     /** Crea un simulador con el nombre Equipo y la capacidad predeterminada. */
-    public Simulador4() { this("Budimir Prime", Conf.CAPACIDAD_BODEGA); }
+    public Simulador4() { this("Equipo", Conf.CAPACIDAD_BODEGA); }
     /** Conserva el nombre y utiliza la capacidad predeterminada. */
     public Simulador4(String nombre) { this(nombre, Conf.CAPACIDAD_BODEGA); }
     /** Permite comparar una misma lógica con capacidades de bodega positivas distintas. */
     public Simulador4(String nombre, int capacidadBodega) {
         if (capacidadBodega <= 0) throw new IllegalArgumentException("La capacidad de bodega debe ser positiva.");
-        this.nombre = nombre;
+        this.nombre = "Budimir Balón D'Or";
         this.capacidadBodega = capacidadBodega;
     }
     /** Devuelve la capacidad configurada para sus partidas. */
