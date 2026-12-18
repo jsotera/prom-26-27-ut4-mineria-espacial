@@ -7,7 +7,7 @@ import edu.masanz.da.ut4.mineria.modelo.Bodega;
 import edu.masanz.da.ut4.mineria.modelo.Nave;
 import edu.masanz.da.ut4.mineria.util.Conf;
 
-//Somos Iker Perales y Fermín Yoldi.
+//Somos Iker P. y Fermín.
 
 /** Simulación automática: el alumnado desarrolla únicamente la toma de decisiones. */
 public class Simulador4 {
@@ -28,7 +28,7 @@ public class Simulador4 {
     private MotorExpedicion motor;
 
     /** Crea un simulador con el nombre Equipo y la capacidad predeterminada. */
-    public Simulador4() { this("Equipo", Conf.CAPACIDAD_BODEGA); }
+    public Simulador4() { this("Budimir Prime", Conf.CAPACIDAD_BODEGA); }
     /** Conserva el nombre y utiliza la capacidad predeterminada. */
     public Simulador4(String nombre) { this(nombre, Conf.CAPACIDAD_BODEGA); }
     /** Permite comparar una misma lógica con capacidades de bodega positivas distintas. */
