@@ -9,6 +9,9 @@ import edu.masanz.da.ut4.mineria.util.Conf;
 
 /** Simulación automática: el alumnado desarrolla únicamente la toma de decisiones. */
 public class Simulador6 {
+
+    // soy Mario
+
     /** Ejecuta la estrategia de esta pareja con la configuración escrita en Conf. */
     public static void main(String[] args) {
         try {
@@ -77,6 +80,7 @@ public class Simulador6 {
      */
     private int elegirAccion() {
         // TODO 01: Elegir una acción numérica a partir del estado de la nave y las rondas restantes, consultando los objetos sin modificarlos ni ejecutar acciones; se pueden crear los métodos privados necesarios.
+
         return 0;
     }
 
