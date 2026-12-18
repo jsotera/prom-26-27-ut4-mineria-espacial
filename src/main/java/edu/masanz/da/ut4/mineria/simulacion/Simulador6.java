@@ -7,6 +7,8 @@ import edu.masanz.da.ut4.mineria.modelo.Bodega;
 import edu.masanz.da.ut4.mineria.modelo.Nave;
 import edu.masanz.da.ut4.mineria.util.Conf;
 
+import java.util.Random;
+
 /** Simulación automática: el alumnado desarrolla únicamente la toma de decisiones. */
 public class Simulador6 {
 
@@ -35,7 +37,7 @@ public class Simulador6 {
     /** Permite comparar una misma lógica con capacidades de bodega positivas distintas. */
     public Simulador6(String nombre, int capacidadBodega) {
         if (capacidadBodega <= 0) throw new IllegalArgumentException("La capacidad de bodega debe ser positiva.");
-        this.nombre = nombre;
+        this.nombre = "Mario";
         this.capacidadBodega = capacidadBodega;
     }
     /** Devuelve la capacidad configurada para sus partidas. */
@@ -79,7 +81,10 @@ public class Simulador6 {
      * @return opción que ejecutará el motor en esta ronda
      */
     private int elegirAccion() {
-        // TODO 01: Elegir una acción numérica a partir del estado de la nave y las rondas restantes, consultando los objetos sin modificarlos ni ejecutar acciones; se pueden crear los métodos privados necesarios.
+        /* TODO 01: Elegir una acción numérica a partir del estado de la nave y las rondas restantes,
+            consultando los objetos sin modificarlos ni ejecutar acciones;
+            se pueden crear los métodos privados necesarios.*/
+                            
 
         return 0;
     }
