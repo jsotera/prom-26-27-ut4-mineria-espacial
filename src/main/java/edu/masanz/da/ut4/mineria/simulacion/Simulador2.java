@@ -180,18 +180,7 @@ public class Simulador2 {
 
         if (ronda == 2) {
 
-            if ("BASE".equals(resultado1.getId())) {
-                selecion = 1;
-            }
-            if ("BASE".equals(resultado2.getId())) {
-                selecion = 2;
-            }
-            if ("BASE".equals(resultado3.getId())) {
-                selecion = 3;
-            }
-            if ("BASE".equals(resultado4.getId())) {
-                selecion = 4;
-            }
+
         }
 
         System.out.println(selecion);
