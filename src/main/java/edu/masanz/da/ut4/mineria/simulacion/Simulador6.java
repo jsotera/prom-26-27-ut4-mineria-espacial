@@ -84,9 +84,21 @@ public class Simulador6 {
         /* TODO 01: Elegir una acción numérica a partir del estado de la nave y las rondas restantes,
             consultando los objetos sin modificarlos ni ejecutar acciones;
             se pueden crear los métodos privados necesarios.*/
-                            
+        Asteroide asteroideActual = nave.getActual();
+        int opcion = -1;
+        Random generador = new Random();
 
-        return 0;
+        GUI.mostrarConexiones();
+        GUI.mostrarMenu();
+        //opcion = generador.nextInt(0,7);
+
+        if (nave.estaEnBase()) {
+            nave.saltar(opcion = generador.nextInt(1,4));
+        } else {
+          opcion = generador.nextInt(5,7);
+        }
+
+        return opcion;
     }
 
 }
