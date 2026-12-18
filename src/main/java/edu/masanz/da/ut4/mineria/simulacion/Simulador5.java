@@ -96,7 +96,7 @@ public class Simulador5 {
 
         }else {
 
-            while (nave.getBateria().getEnergia() > 20){
+            while (nave.getBateria().getEnergia() >= 20 && nave.getBodega().getCapacidad() == Conf.CAPACIDAD_BODEGA && dondeEstamos.getTotalMineral() > 0){
                     return 5;
             }
         }
