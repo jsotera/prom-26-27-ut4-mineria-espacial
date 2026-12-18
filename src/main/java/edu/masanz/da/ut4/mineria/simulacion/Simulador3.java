@@ -7,9 +7,15 @@ import edu.masanz.da.ut4.mineria.modelo.Bodega;
 import edu.masanz.da.ut4.mineria.modelo.Nave;
 import edu.masanz.da.ut4.mineria.util.Conf;
 
-/** Simulación automática: el alumnado desarrolla únicamente la toma de decisiones. */
+import java.util.Random;
+
+/**
+ * Simulación automática: el alumnado desarrolla únicamente la toma de decisiones.
+ */
 public class Simulador3 {
-    /** Ejecuta la estrategia de esta pareja con la configuración escrita en Conf. */
+    /**
+     * Ejecuta la estrategia de esta pareja con la configuración escrita en Conf.
+     */
     public static void main(String[] args) {
         try {
             GUI.mostrarTitulo("automático", Conf.UNIVERSO_PREDETERMINADO);
@@ -25,26 +31,44 @@ public class Simulador3 {
     private Nave nave;
     private MotorExpedicion motor;
 
-    /** Crea un simulador con el nombre Equipo y la capacidad predeterminada. */
-    public Simulador3() { this("Equipo", Conf.CAPACIDAD_BODEGA); }
-    /** Conserva el nombre y utiliza la capacidad predeterminada. */
-    public Simulador3(String nombre) { this(nombre, Conf.CAPACIDAD_BODEGA); }
-    /** Permite comparar una misma lógica con capacidades de bodega positivas distintas. */
+    /**
+     * Crea un simulador con el nombre Equipo y la capacidad predeterminada.
+     */
+    public Simulador3() {
+        this("Equipo", Conf.CAPACIDAD_BODEGA);
+    }
+
+    /**
+     * Conserva el nombre y utiliza la capacidad predeterminada.
+     */
+    public Simulador3(String nombre) {
+        this(nombre, Conf.CAPACIDAD_BODEGA);
+    }
+
+    /**
+     * Permite comparar una misma lógica con capacidades de bodega positivas distintas.
+     */
     public Simulador3(String nombre, int capacidadBodega) {
         if (capacidadBodega <= 0) throw new IllegalArgumentException("La capacidad de bodega debe ser positiva.");
         this.nombre = "JulenNeta";
         this.capacidadBodega = capacidadBodega;
     }
-    /** Devuelve la capacidad configurada para sus partidas. */
-    public int getCapacidadBodega() { return capacidadBodega; }
+
+    /**
+     * Devuelve la capacidad configurada para sus partidas.
+     */
+    public int getCapacidadBodega() {
+        return capacidadBodega;
+    }
 
     /**
      * Crea una partida nueva, elige y ejecuta una acción por ronda y devuelve
      * la nave final. Cada llamada reconstruye espacio, nave y motor, incluso
      * si se reutiliza el mismo Simulador3. Con cero rondas devuelve la nave inicial.
+     *
      * @param idUniverso ID concreto o selector random, dimi-random, peque-random,
      *                   medio-random, grande-random o gigante-random
-     * @param maxRondas presupuesto global no negativo
+     * @param maxRondas  presupuesto global no negativo
      * @return la nave de esta simulación, con su estado final y mineral entregado
      */
     public Nave resolver(String idUniverso, int maxRondas) {
@@ -63,26 +87,66 @@ public class Simulador3 {
         return nave;
     }
 
-    /** Devuelve las rondas usadas en la última simulación, o 0 antes de la primera. */
-    public int getRondasUtilizadas() { return motor == null ? 0 : motor.getRondasUtilizadas(); }
-    /** Devuelve las rondas que quedan, o 0 antes de la primera simulación. */
-    public int getRondasRestantes() { return motor == null ? 0 : motor.getRondasRestantes(); }
+    /**
+     * Devuelve las rondas usadas en la última simulación, o 0 antes de la primera.
+     */
+    public int getRondasUtilizadas() {
+        return motor == null ? 0 : motor.getRondasUtilizadas();
+    }
+
+    /**
+     * Devuelve las rondas que quedan, o 0 antes de la primera simulación.
+     */
+    public int getRondasRestantes() {
+        return motor == null ? 0 : motor.getRondasRestantes();
+    }
 
     /**
      * Decide sin modificar los objetos de la partida ni ejecutar acciones.
      * Puede consultar nave, batería, bodega, asteroides y rondas restantes.
      * Devuelve 1..4 para navegar, 5 para extraer, 6 para repostar,
      * 7 para regresar un salto o 0 para terminar. Puede utilizar auxiliares privados.
+     *
      * @return opción que ejecutará el motor en esta ronda
      */
     private int elegirAccion() {
         // TODO 01: Elegir una acción numérica a partir del estado de la nave y las rondas restantes,
         //  consultando los objetos sin modificarlos ni ejecutar acciones; se pueden crear los métodos privados necesarios.
-        if (nave.estaEnBase()){
-            
+        Asteroide dondeEstoy = nave.getActual();
+
+        int eleccion = 0;
+        if (nave.estaEnBase()) {
+
+            for (int i = 1; i <= 4; i++) {
+                Asteroide destino = dondeEstoy.getConexion(i);
+                if (destino != null) {
+                    eleccion = i;
+                    break;
+                }
+            }
+        } else {
+
+            if (nave.getCosteRegreso()+5 == nave.getBateria().getEnergia() ){
+                eleccion = 7;
+                return eleccion;
+            }
+
+            if (dondeEstoy.getTotalMineral() > 5){
+                eleccion = 5;
+            } else {
+                for (int i = 1; i <= 4; i++) {
+                    Asteroide destino = dondeEstoy.getConexion(i);
+                    if (destino != null) {
+                        eleccion = i;
+                        break;
+                    }
+                }
+            }
+
+
         }
 
-        return 0;
+        return eleccion;
     }
 
 }
