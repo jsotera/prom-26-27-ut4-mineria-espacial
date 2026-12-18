@@ -120,7 +120,11 @@ public class Simulador4 {
                 if (generador.nextBoolean()){
                     eleccion = 7;
                 } else {
-                    eleccion = mejorDestino(actual);
+                    if (generador.nextBoolean()){
+                        eleccion = mejorDestino(actual);
+                    } else {
+                        eleccion = 7;
+                    }
                 }
             }
 
