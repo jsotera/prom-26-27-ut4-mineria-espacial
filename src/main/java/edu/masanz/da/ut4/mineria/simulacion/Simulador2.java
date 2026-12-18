@@ -34,8 +34,9 @@ public class Simulador2 {
     /** Permite comparar una misma lógica con capacidades de bodega positivas distintas. */
     public Simulador2(String nombre, int capacidadBodega) {
         if (capacidadBodega <= 0) throw new IllegalArgumentException("La capacidad de bodega debe ser positiva.");
-        this.nombre = nombre;
+        this.nombre = "Sara e Iñigo";
         this.capacidadBodega = capacidadBodega;
+
     }
     /** Devuelve la capacidad configurada para sus partidas. */
     public int getCapacidadBodega() { return capacidadBodega; }
@@ -78,7 +79,16 @@ public class Simulador2 {
      * @return opción que ejecutará el motor en esta ronda
      */
     private int elegirAccion() {
-        // TODO 01: Elegir una acción numérica a partir del estado de la nave y las rondas restantes, consultando los objetos sin modificarlos ni ejecutar acciones; se pueden crear los métodos privados necesarios.
+        // TODO 01: Elegir una acción numérica a partir del estado de la nave
+        //  y las rondas restantes, consultando
+        //  los objetos sin modificarlos ni ejecutar acciones;
+        //  se pueden crear los métodos privados necesarios.
+
+
+
+
+
+
         return 0;
     }
 
