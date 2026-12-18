@@ -9,6 +9,7 @@ import edu.masanz.da.ut4.mineria.util.Conf;
 
 /** Simulación automática: el alumnado desarrolla únicamente la toma de decisiones. */
 public class Simulador1 {
+    // Somos Saúl y Daniel.S
     /** Ejecuta la estrategia de esta pareja con la configuración escrita en Conf. */
     public static void main(String[] args) {
         try {
@@ -32,7 +33,7 @@ public class Simulador1 {
     /** Permite comparar una misma lógica con capacidades de bodega positivas distintas. */
     public Simulador1(String nombre, int capacidadBodega) {
         if (capacidadBodega <= 0) throw new IllegalArgumentException("La capacidad de bodega debe ser positiva.");
-        this.nombre = nombre;
+        this.nombre = "Los Facheros";
         this.capacidadBodega = capacidadBodega;
     }
     /** Devuelve la capacidad configurada para sus partidas. */
