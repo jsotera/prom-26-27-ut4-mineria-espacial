@@ -34,6 +34,7 @@ public class Simulador7 {
         if (capacidadBodega <= 0) throw new IllegalArgumentException("La capacidad de bodega debe ser positiva.");
         this.nombre = nombre;
         this.capacidadBodega = capacidadBodega;
+        this.nombre = "Aitor y Javi";
     }
     /** Devuelve la capacidad configurada para sus partidas. */
     public int getCapacidadBodega() { return capacidadBodega; }
