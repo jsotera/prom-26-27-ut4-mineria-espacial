@@ -113,10 +113,15 @@ public class Simulador4 {
             Asteroide base = actual;
             eleccion = mejorDestino(actual);
         } else {
+
             if (generador.nextBoolean()){
                 eleccion = 5;
             } else {
-                eleccion = 7;
+                if (generador.nextBoolean()){
+                    eleccion = 7;
+                } else {
+                    eleccion = mejorDestino(actual);
+                }
             }
 
         }
