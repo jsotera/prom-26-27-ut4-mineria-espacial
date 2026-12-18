@@ -114,13 +114,13 @@ public class Simulador1 {
         Random generador = new Random();
 
         if (!nave.estaEnBase()) {
-            if (nave.getBateria().getEnergia() >= 30 || nave.getBodega().getCapacidad() <= nave.getBodega().getCapacidad() / 2) {
+            if (nave.getBateria().getEnergia() >= 50 || nave.getBodega().getCapacidad() <= nave.getBodega().getCapacidad() / 2) {
                 if (nave.getActual().getTotalMineral() > 0) {
-                    return (5);
+                    return 5;
                 } else {
                     return generador.nextInt(1, 5);
                 }
-            } else if (nave.getBateria().getEnergia() < 30) {
+            } else if (nave.getBateria().getEnergia() < 50) {
                 while (!nave.estaEnBase()) {
                     return 7;
                 }
