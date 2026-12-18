@@ -81,42 +81,29 @@ public class Simulador5 {
     private int elegirAccion() {
         // TODO 01: Elegir una acción numérica a partir del estado de la nave y las rondas restantes, consultando los objetos sin modificarlos ni ejecutar acciones; se pueden crear los métodos privados necesarios.
         // Creación de asteroides
+
         Asteroide dondeEstamos = nave.getActual();
         boolean base = nave.estaEnBase();
         Random generar = new Random();
-        int asteroide;
-
-        asteroide = generar.nextInt(1, 5);
+        int asteroide = generar.nextInt(1, 5);
         // CONEXIONES
 
 
         // ACCIONES
 
         if (base){
+            return asteroide;
 
-            dondeEstamos.getConexion(asteroide);
         }else {
-            if (nave.getBateria().getEnergia() > 0){
-                dondeEstamos.getConexion(asteroide).intentarExtraccion();
-                return 5;
-            }
 
-
-        }
-
-        if (nave.getBateria().getEnergia() == 20){
-//                boolean noEstaEnBase = true;
-//               while (noEstaEnBase){
-//                   nave.regresarPaso();
-//                   if (base){
-//                       noEstaEnBase = false;
-//                   }
-//               }
-
-            while (!base){
-                nave.regresarPaso();
+            while (nave.getBateria().getEnergia() > 20){
+                    return 5;
             }
         }
+        while (!base){
+            return 7;
+        }
+
 
         return 0;
     }
